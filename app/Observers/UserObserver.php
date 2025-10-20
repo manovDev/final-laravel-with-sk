@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\Category;
+use App\Models\User;
+use Database\Seeders\CategorySeeder;
+
+class UserObserver
+{
+    /**
+     * Handle the User "created" event.
+     */
+    public function created(User $user): void
+    {
+        // Create default categories for new user
+        $defaultCategories = CategorySeeder::getDefaultCategories();
+
+        foreach ($defaultCategories as $name) {
+            Category::create([
+                'name' => $name,
+                'user_id' => $user->id,
+            ]);
+        }
+    }
+
+    /**
+     * Handle the User "updated" event.
+     */
+    public function updated(User $user): void
+    {
+        //
+    }
+
+    /**
+     * Handle the User "deleted" event.
+     */
+    public function deleted(User $user): void
+    {
+        //
+    }
+
+    /**
+     * Handle the User "restored" event.
+     */
+    public function restored(User $user): void
+    {
+        //
+    }
+
+    /**
+     * Handle the User "force deleted" event.
+     */
+    public function forceDeleted(User $user): void
+    {
+        //
+    }
+}

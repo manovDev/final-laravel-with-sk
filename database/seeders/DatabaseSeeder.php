@@ -15,13 +15,30 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        // Create regular user
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
                 'password' => 'password',
                 'email_verified_at' => now(),
+                'role' => 'user',
             ]
         );
+
+        // Create admin user
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin User',
+                'password' => 'password',
+                'email_verified_at' => now(),
+                'role' => 'admin',
+            ]
+        );
+
+        $this->call([
+            CategorySeeder::class,
+        ]);
     }
 }
