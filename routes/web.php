@@ -10,7 +10,16 @@ Route::get('/dashboard', function () {
 })->name('dashboard');
 
 Route::get('/', function () {
-    return Inertia::render('welcome');
+    if (auth()->check()) {
+        // If logged in and admin, redirect to admin panel
+        if (auth()->user()->isAdmin()) {
+            return redirect('/admin');
+        }
+        // If logged in as regular user, redirect to transactions
+        return redirect('/transactions');
+    }
+    // If not logged in, redirect to login
+    return redirect('/login');
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
